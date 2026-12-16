@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيف 2027 | بين طموح الأولمبياد وفرصة البحث العلمي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          colors: {
+            kaustNavy: '#0A2540',
+            kaustNavyLight: '#133863',
+            kaustGold: '#C59B27',
+            kaustBg: '#F8FAFC',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #061729;
+      color: #0F172A;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .slide-active {
+      display: flex !important;
+      animation: slideFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide-hidden {
+      display: none !important;
+    }
+
+    body.overview-mode {
+      overflow-y: auto;
+      user-select: auto;
+    }
+
+    body.overview-mode #stageWrapper {
+      height: auto;
+      padding: 84px 24px 100px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    body.overview-mode .slide-card {
+      display: flex !important;
+      width: 100% !important;
+      height: 240px !important;
+      min-height: 240px !important;
+      max-height: 240px !important;
+      overflow: hidden !important;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    body.overview-mode .slide-card:hover {
+      transform: translateY(-4px);
+      border-color: #C59B27;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    body.overview-mode .slide-card .slide-inner-scale {
+      transform: scale(0.32);
+      transform-origin: top right;
+      width: 312.5%;
+      height: 312.5%;
+      pointer-events: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A2540;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C59B27;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between">
+
+  <!-- الشريط العلوي التفاعلي -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-kaustNavy/95 backdrop-blur-md border-b border-white/10 text-white px-4 sm:px-6 h-14 flex items-center justify-between shadow-lg">
+    <div class="flex items-center gap-3 min-w-0">
+      <span class="w-2.5 h-2.5 rounded-full bg-kaustGold shrink-0"></span>
+      <span class="font-bold text-sm sm:text-base truncate">صيف 2027 | بين طموح الأولمبياد وفرصة البحث العلمي</span>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <span id="slideCounterBadge" class="px-3 py-1 rounded-full bg-white/10 text-kaustGold text-xs sm:text-sm font-bold border border-kaustGold/30">
+        1 / 20
+      </span>
+      <button id="btnToggleOverview" onclick="toggleOverviewMode()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer" title="عرض جميع الشرائح">
+        <i class="fa-solid fa-grip text-kaustGold"></i>
+        <span class="hidden sm:inline">فهرس الشرائح</span>
+      </button>
+      <button onclick="toggleFullscreen()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm transition cursor-pointer" title="ملء الشاشة">
+        <i class="fa-solid fa-expand"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- شريط التقدم العلوي الرفيع -->
+  <div class="fixed top-14 inset-x-0 z-40 h-1 bg-white/10">
+    <div id="progressBar" class="h-full bg-kaustGold transition-all duration-300" style="width: 5%;"></div>
+  </div>
+
+  <!-- منطقة عرض الشرائح الرئيسية -->
+  <main id="stageWrapper" class="flex-1 w-full h-full pt-16 pb-16 px-3 sm:px-6 md:px-10 flex items-center justify-center overflow-hidden">
+
+    <!-- الشريحة 1: الغلاف -->
+    <section class="slide-card slide-active w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-hidden bg-kaustNavy border border-white/10 flex-col md:flex-row" data-title="الغلاف">
+      <div class="slide-inner-scale w-full h-full flex flex-col md:flex-row">
+        <div class="flex-1 md:w-7/12 p-8 sm:p-12 lg:p-16 flex flex-col justify-center items-start">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-kaustGold/20 text-kaustGold border border-kaustGold/40 text-base sm:text-lg font-bold mb-5">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>صيف 2027</span>
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6">
+            بين طموح الأولمبياد وفرصة البحث العلمي
+          </h1>
+          <div class="w-20 h-1.5 bg-kaustGold rounded-full mb-6"></div>
+          <p class="text-lg sm:text-xl lg:text-2xl text-slate-200 leading-relaxed">
+            خطة أكاديمية لموسم استثنائي، وفرصة جديدة لاستكشاف عالم البحث العلمي.
+          </p>
+        </div>
+        <div class="h-48 md:h-auto md:w-5/12 overflow-hidden border-t-4 md:border-t-0 md:border-r-4 border-kaustGold relative">
+          <img src="https://www.hok.com/wp-content/uploads/2019/05/KAUST-08-024-1900-1600x1069.jpg"
+               onerror="this.src='https://placehold.co/800x900/0A2540/C59B27?text=KAUST+Campus'"
+               alt="حرم جامعة الملك عبدالله للعلوم والتقنية"
+               class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 2: لماذا هذا العرض؟ -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-slate-50 border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="لماذا هذا العرض؟">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-8">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">لماذا هذا العرض؟</h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-5">
+          <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 flex items-start gap-5 shadow-xs">
+            <div class="w-12 h-12 rounded-xl bg-kaustNavy/10 text-kaustNavy flex items-center justify-center shrink-0 text-xl">
+              <i class="fa-solid fa-compass"></i>
+            </div>
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              أريد أن أشارككم خطتي لعام 2027، وأضع أمامكم الفرص التي أطمح إلى خوضها خلال هذا العام.
+            </p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 flex items-start gap-5 shadow-xs">
+            <div class="w-12 h-12 rounded-xl bg-kaustGold/15 text-kaustGold flex items-center justify-center shrink-0 text-xl">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              أعرف أن الخطة تتضمن فترات طويلة من السفر والغياب عن المنزل، وأنها قد تبدو مزدحمة بعض الشيء، ولذلك أريد أن أوضح لكم الصورة كاملة، من أهدافي الأكاديمية إلى الالتزامات الزمنية والتكاليف والمتطلبات.
+            </p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 flex items-start gap-5 shadow-xs">
+            <div class="w-12 h-12 rounded-xl bg-kaustNavy/10 text-kaustNavy flex items-center justify-center shrink-0 text-xl">
+              <i class="fa-solid fa-handshake"></i>
+            </div>
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              ليس الهدف أن أطلب موافقتكم على كل شيء دون نقاش، بل أن ندرس هذه الفرص معًا ونصل إلى قرار يناسبني ويناسب العائلة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 3: نقطة الانطلاق — الفريق السعودي للمعلوماتية -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-white border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="الفريق السعودي للمعلوماتية">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">نقطة الانطلاق — الفريق السعودي للمعلوماتية</h2>
+        </div>
+        <div class="flex-1 flex flex-col lg:flex-row gap-8 items-center">
+          <div class="flex-1 flex flex-col gap-4">
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              أنا طالبة ضمن الفريق السعودي للمعلوماتية، وأستعد حاليًا لموسم جديد من الأولمبيادات المحلية والإقليمية والدولية.
+            </p>
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              يمثل هذا المسار جزءًا مهمًا من رحلتي الأكاديمية، وقد استثمرت فيه الكثير من الوقت والجهد خلال السنوات الماضية.
+            </p>
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              خلال صيف 2027، تنتظرنا مجموعة من الملتقيات والتدريبات المكثفة استعدادًا للمنافسات القادمة.
+            </p>
+            <div class="bg-slate-50 border-r-4 border-kaustGold rounded-xl p-5 mt-2">
+              <p class="text-lg sm:text-xl font-bold text-kaustNavy leading-relaxed">
+                ومن أبرز أهدافي تمثيل المملكة في أولمبياد أوروبا للبنات في المعلوماتية <span dir="ltr" class="inline-block">EGOI 2027</span>.
+              </p>
+            </div>
+          </div>
+          <div class="w-full lg:w-5/12 h-60 lg:h-96 rounded-2xl overflow-hidden border border-slate-200 shadow-sm shrink-0">
+            <img src="https://marvel-b1-cdn.bc0a.com/f00000000260125/www.ccis.edu/_images/events/cs-programming-competition.jpg"
+                 onerror="this.src='https://placehold.co/700x500/0A2540/FFFFFF?text=Informatics+Olympiad'"
+                 alt="التدريب على البرمجة والأولمبيادات"
+                 class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 4: جدول الاستعداد الأولمبيادي -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-slate-50 border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="جدول الاستعداد الأولمبيادي">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">جدول الاستعداد الأولمبيادي</h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-full bg-sky-600 text-white flex items-center justify-center font-bold text-base mb-4">1</div>
+                <h3 class="text-lg sm:text-xl font-bold text-kaustNavy mb-2">ملتقى النخبة 3</h3>
+                <p class="text-base sm:text-lg text-slate-700 leading-snug">من 9 يناير إلى 22 يناير 2027.</p>
+              </div>
+              <span class="mt-4 inline-block text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-md w-fit">14 يومًا</span>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-base mb-4">2</div>
+                <h3 class="text-lg sm:text-xl font-bold text-kaustNavy mb-2">التدريب المكثف، الفترة الأولى</h3>
+                <p class="text-base sm:text-lg text-slate-700 leading-snug">من 24 أبريل إلى 7 مايو 2027.</p>
+              </div>
+              <span class="mt-4 inline-block text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md w-fit">14 يومًا</span>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-full bg-blue-900 text-white flex items-center justify-center font-bold text-base mb-4">3</div>
+                <h3 class="text-lg sm:text-xl font-bold text-kaustNavy mb-2">التدريب المكثف، الفترة الثانية</h3>
+                <p class="text-base sm:text-lg text-slate-700 leading-snug">من 23 مايو إلى 4 يونيو 2027.</p>
+              </div>
+              <span class="mt-4 inline-block text-xs font-bold text-blue-900 bg-blue-50 px-2.5 py-1 rounded-md w-fit">13 يومًا</span>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="w-9 h-9 rounded-full bg-indigo-700 text-white flex items-center justify-center font-bold text-base mb-4">4</div>
+                <h3 class="text-lg sm:text-xl font-bold text-kaustNavy mb-2">التدريب المكثف، الفترة الثالثة</h3>
+                <p class="text-base sm:text-lg text-slate-700 leading-snug">من 12 يونيو إلى 3 يوليو 2027 تقريبًا.</p>
+              </div>
+              <span class="mt-4 inline-block text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md w-fit">22 يومًا (تقريبي)</span>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 flex flex-col gap-3">
+            <p class="text-base sm:text-lg font-semibold text-amber-800 flex items-center gap-2.5">
+              <i class="fa-solid fa-circle-exclamation text-amber-600"></i>
+              <span>ملاحظة: تاريخ انتهاء الفترة الثالثة تقريبي ويحتاج إلى تأكيد.</span>
+            </p>
+            <p class="text-base sm:text-lg font-semibold text-kaustNavy flex items-center gap-2.5">
+              <i class="fa-solid fa-building-columns text-kaustGold"></i>
+              <span>جميع هذه الملتقيات والتدريبات باستضافة جامعة الملك عبدالله للعلوم والتقنية <span dir="ltr" class="inline-block">KAUST</span>.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 5: محطات أخرى خلال العام -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-white border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="محطات أخرى خلال العام">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">محطات أخرى خلال العام</h2>
+        </div>
+        <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-teal-600/15 text-teal-700 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-square-root-variable"></i>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-kaustNavy">مسابقة كاوست للرياضيات</h3>
+              </div>
+              <p class="text-base sm:text-lg text-slate-700 mb-5 leading-relaxed">
+                إلى جانب الاستعداد الأولمبيادي، توجد فرصة للمشاركة في مسابقة كاوست للرياضيات.
+              </p>
+              <ul class="space-y-3 text-base sm:text-lg text-slate-800">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-location-dot text-teal-600 mt-1.5"></i>
+                  <span><b>المرحلة الأولى:</b> 23 يناير 2027 في الأحساء.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-award text-teal-600 mt-1.5"></i>
+                  <span><b>المرحلة النهائية:</b> من 2 إلى 4 أبريل 2027 في <span dir="ltr" class="inline-block font-semibold">KAUST</span>، في حال التأهل.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-globe"></i>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-kaustNavy" dir="ltr">
+                  European Girls' Olympiad in Informatics 2027 (EGOI)
+                </h3>
+              </div>
+              <p class="text-base sm:text-lg text-slate-700 mb-5 leading-relaxed">
+                كما أتطلع إلى المشاركة في هذه البطولة الدولية:
+              </p>
+              <ul class="space-y-3 text-base sm:text-lg text-slate-800">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-plane-departure text-amber-600 mt-1.5"></i>
+                  <span><b>الدولة المستضيفة:</b> بولندا.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-regular fa-calendar text-amber-600 mt-1.5"></i>
+                  <span><b>التاريخ:</b> 5–11 يوليو 2027.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-flag text-amber-600 mt-1.5"></i>
+                  <span><b>الهدف:</b> تمثيل المملكة العربية السعودية في المسابقة.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 6: فرصة جديدة خارج إطار الأولمبيادات -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-slate-50 border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="فرصة جديدة: برنامج SRSI">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">فرصة جديدة خارج إطار الأولمبيادات</h2>
+        </div>
+        <div class="flex-1 flex flex-col lg:flex-row gap-8 items-center">
+          <div class="w-full lg:w-5/12 h-60 lg:h-96 rounded-2xl overflow-hidden border border-slate-200 shadow-sm shrink-0">
+            <img src="https://cdn.shopify.com/s/files/1/0691/6866/0573/files/modern-university-research-lab-equipment-students-learning.webp?v=1764360875"
+                 onerror="this.src='https://placehold.co/700x500/0A2540/C59B27?text=SRSI+Research+Lab'"
+                 alt="مختبر البحث العلمي"
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 flex flex-col gap-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-kaustGold" dir="ltr">
+              Saudi Research Science Institute — SRSI
+            </h3>
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              خلال بحثي عن فرص أكاديمية جديدة لعام 2027، لفت انتباهي برنامج <span dir="ltr" class="inline-block font-semibold">SRSI</span> المقدم من جامعة <span dir="ltr" class="inline-block font-semibold">KAUST</span>.
+            </p>
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              وجدت فيه فرصة مختلفة عن تجاربي السابقة في المسابقات والأولمبيادات؛ فهو لا يقتصر على التدريب أو حل المسائل، بل يتيح للطلاب خوض تجربة بحث علمي فعلية.
+            </p>
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              أرغب في التقديم عليه وتجربة هذا المسار الجديد، والتعرف على طبيعة العمل البحثي في بيئة جامعية متقدمة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 7: ما هو برنامج SRSI؟ -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-white border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="ما هو برنامج SRSI؟">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">ما هو برنامج <span dir="ltr" class="inline-block">SRSI</span>؟</h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-6">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col gap-3">
+            <p class="text-lg sm:text-xl font-bold text-kaustNavy leading-relaxed">
+              <span dir="ltr" class="inline-block">Saudi Research Science Institute</span> هو برنامج بحث علمي صيفي تنظمه جامعة الملك عبدالله للعلوم والتقنية <span dir="ltr" class="inline-block">KAUST</span>.
+            </p>
+            <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+              يمتد البرنامج لمدة تقارب خمسة إلى ستة أسابيع، ويتيح للطلاب فرصة العمل على مشاريع بحثية أصلية تحت إشراف باحثين ومتخصصين.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-kaustNavy mb-4">يتضمن البرنامج:</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-base sm:text-lg text-slate-800">
+                <i class="fa-solid fa-flask text-kaustGold text-lg"></i>
+                <span>المشاركة في مشاريع بحثية.</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-base sm:text-lg text-slate-800">
+                <i class="fa-solid fa-magnifying-glass text-kaustGold text-lg"></i>
+                <span>التعرف على منهجية البحث العلمي.</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-base sm:text-lg text-slate-800">
+                <i class="fa-solid fa-user-graduate text-kaustGold text-lg"></i>
+                <span>العمل مع باحثين ومشرفين أكاديميين.</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-base sm:text-lg text-slate-800">
+                <i class="fa-solid fa-laptop-code text-kaustGold text-lg"></i>
+                <span>تطوير المهارات العلمية والتقنية.</span>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-base sm:text-lg text-slate-800 sm:col-span-2">
+                <i class="fa-solid fa-file-lines text-kaustGold text-lg"></i>
+                <span>إعداد وعرض نتائج البحث العلمي.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 8: ماذا يمكن أن أستفيد منه؟ -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-slate-50 border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="ماذا يمكن أن أستفيد منه؟">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">ماذا يمكن أن أستفيد منه؟</h2>
+        </div>
+        <div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-kaustGold/15 text-kaustGold flex items-center justify-center text-lg">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-kaustNavy">أولًا: أكاديميًا</h3>
+            </div>
+            <ul class="list-disc pr-5 space-y-3 text-base text-slate-700 leading-relaxed">
+              <li>اكتساب خبرة عملية في البحث العلمي.</li>
+              <li>تعلم كيفية صياغة الأسئلة البحثية ودراسة المشكلات المفتوحة.</li>
+              <li>تطوير مهارات التحليل والتفكير النقدي.</li>
+              <li>التعرف على مجالات علمية وتخصصات جامعية مختلفة.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-kaustNavy/10 text-kaustNavy flex items-center justify-center text-lg">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-kaustNavy">ثانيًا: على المستوى الشخصي</h3>
+            </div>
+            <ul class="list-disc pr-5 space-y-3 text-base text-slate-700 leading-relaxed">
+              <li>زيادة الاستقلالية وتحمل المسؤولية.</li>
+              <li>تحسين مهارات التواصل والعرض.</li>
+              <li>تطوير مهارات إدارة الوقت والعمل ضمن فريق.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-kaustGold/15 text-kaustGold flex items-center justify-center text-lg">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-kaustNavy">ثالثًا: اجتماعيًا</h3>
+            </div>
+            <ul class="list-disc pr-5 space-y-3 text-base text-slate-700 leading-relaxed">
+              <li>التعرف على طلاب متفوقين من مختلف مناطق المملكة.</li>
+              <li>بناء علاقات مع باحثين وأكاديميين.</li>
+              <li>تجربة الحياة الجامعية والتفاعل مع بيئة علمية جديدة.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 9: لماذا يتناسب مع مساري؟ -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-white border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="لماذا يتناسب مع مساري؟">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">لماذا يتناسب مع مساري؟</h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+              <h3 class="text-xl font-bold text-kaustNavy mb-3 flex items-center gap-2.5">
+                <i class="fa-solid fa-code text-kaustNavy"></i>
+                <span>في الأولمبيادات والمعلوماتية</span>
+              </h3>
+              <p class="text-base sm:text-lg text-slate-700 mb-3 leading-relaxed">
+                خلال رحلتي في المعلوماتية، اعتدت التعامل مع المسائل الخوارزمية والبحث عن حلول فعالة لمشكلات محددة.
+              </p>
+              <p class="text-base sm:text-lg font-bold text-kaustNavy leading-relaxed">
+                في الأولمبيادات، أتعلم كيف أصل إلى الحل الأمثل لمسألة مطروحة.
+              </p>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+              <h3 class="text-xl font-bold text-kaustNavy mb-3 flex items-center gap-2.5">
+                <i class="fa-solid fa-microscope text-kaustGold"></i>
+                <span>في البحث العلمي</span>
+              </h3>
+              <p class="text-base sm:text-lg text-slate-700 mb-3 leading-relaxed">
+                لكن البحث العلمي يفتح أمامي نوعًا آخر من التحديات.
+              </p>
+              <p class="text-base sm:text-lg font-bold text-kaustNavy leading-relaxed">
+                أما في البحث العلمي، فأتعلم كيف أطرح سؤالًا، وأبحث عن إجابة، وأتعامل مع نتائج قد لا تكون معروفة مسبقًا.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-kaustNavy rounded-2xl p-6 text-white shadow-md">
+            <p class="text-lg sm:text-xl leading-relaxed">
+              أرى أن الجمع بين التجربتين قد يمنحني تصورًا أوسع عن اهتماماتي الأكاديمية والمجالات التي أرغب في التخصص فيها مستقبلًا.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 10: متطلبات التقديم -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-slate-50 border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="متطلبات التقديم">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">متطلبات التقديم</h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-5">
+          <p class="text-lg sm:text-xl font-bold text-kaustNavy">
+            يتطلب التقديم تجهيز مجموعة من العناصر، من أبرزها:
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
+            <div class="flex items-start gap-3 text-base sm:text-lg text-slate-800">
+              <i class="fa-solid fa-circle-check text-kaustNavy mt-1"></i>
+              <span>استيفاء شروط الأهلية الأكاديمية.</span>
+            </div>
+            <div class="flex items-start gap-3 text-base sm:text-lg text-slate-800">
+              <i class="fa-solid fa-circle-check text-kaustNavy mt-1"></i>
+              <span>تجهيز السجل الأكاديمي والوثائق الشخصية.</span>
+            </div>
+            <div class="flex items-start gap-3 text-base sm:text-lg text-slate-800">
+              <i class="fa-solid fa-circle-check text-kaustNavy mt-1"></i>
+              <span>إثبات مستوى اللغة الإنجليزية من خلال أحد الاختبارات المعتمدة.</span>
+            </div>
+            <div class="flex items-start gap-3 text-base sm:text-lg text-slate-800">
+              <i class="fa-solid fa-circle-check text-kaustNavy mt-1"></i>
+              <span>الحصول على التوصيات المطلوبة بحسب تعليمات دورة التقديم.</span>
+            </div>
+            <div class="flex items-start gap-3 text-base sm:text-lg text-slate-800">
+              <i class="fa-solid fa-circle-check text-kaustNavy mt-1"></i>
+              <span>كتابة المقالات المطلوبة في طلب التقديم.</span>
+            </div>
+            <div class="flex items-start gap-3 text-base sm:text-lg text-slate-800">
+              <i class="fa-solid fa-circle-check text-kaustNavy mt-1"></i>
+              <span>اجتياز مراحل التقييم والمقابلة إن طُلبت.</span>
+            </div>
+          </div>
+          <p class="text-base sm:text-lg font-semibold text-amber-800 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-amber-600"></i>
+            <span>يجب التأكد من قائمة المتطلبات النهائية من الموقع الرسمي للبرنامج.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 11: ماذا أملك حاليًا؟ -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-white border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="ماذا أملك حاليًا؟">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">ماذا أملك حاليًا؟</h2>
+        </div>
+        <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-7">
+            <h3 class="text-lg sm:text-xl font-bold text-kaustNavy mb-4 leading-snug">
+              هناك مجموعة من الإنجازات والمتطلبات التي أملكها بالفعل، والتي يمكن الاستفادة منها في ملف التقديم:
+            </h3>
+            <ul class="space-y-3.5 text-base sm:text-lg text-slate-800">
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-check text-emerald-700"></i>
+                <span>المشاركة ضمن الفريق السعودي للمعلوماتية.</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-medal text-kaustGold"></i>
+                <span>الميدالية البرونزية في <span dir="ltr" class="inline-block font-semibold">EGOI 2026</span>.</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-medal text-kaustGold"></i>
+                <span>الميدالية البرونزية في <span dir="ltr" class="inline-block font-semibold">JBOI 2026</span>.</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-star text-kaustGold"></i>
+                <span>درجة 100 في اختبار القدرات.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-7">
+            <h3 class="text-lg sm:text-xl font-bold text-kaustNavy mb-4 leading-snug">
+              أما الأمور التي ما زالت تحتاج إلى تجهيز:
+            </h3>
+            <ul class="space-y-3.5 text-base sm:text-lg text-slate-800">
+              <li class="flex items-center gap-3">
+                <i class="fa-regular fa-clock text-amber-700"></i>
+                <span>كتابة المقالات المطلوبة للتقديم.</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-regular fa-clock text-amber-700"></i>
+                <span>استكمال متطلبات اللغة الإنجليزية.</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-regular fa-clock text-amber-700"></i>
+                <span>تجهيز الوثائق والتوصيات المطلوبة.</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-regular fa-clock text-amber-700"></i>
+                <span>الاستعداد للمقابلة في حال التأهل إليها.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 12: اختبار اللغة الإنجليزية — الخطة الأصلية -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-slate-50 border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="اختبار اللغة: الخطة الأصلية">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">اختبار اللغة الإنجليزية — الخطة الأصلية</h2>
+        </div>
+        <div class="flex-1 flex flex-col lg:flex-row gap-6 items-center">
+          <div class="flex-1 bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
+            <p class="text-lg sm:text-xl font-bold text-kaustNavy mb-3">
+              في البداية، قررت الاستعداد لاختبار <span dir="ltr" class="inline-block">STEP</span>.
+            </p>
+            <p class="text-base sm:text-lg text-slate-700 mb-4">
+              اشتركت في دورة تدريبية متخصصة تساعدني على:
+            </p>
+            <ul class="list-disc pr-5 space-y-2.5 text-base sm:text-lg text-slate-800">
+              <li>التدرب على نماذج الاختبار.</li>
+              <li>التعرف على طبيعة الأسئلة.</li>
+              <li>تطوير مهاراتي في أقسام الاختبار المختلفة.</li>
+              <li>الحصول على أفضل نتيجة ممكنة.</li>
+            </ul>
+          </div>
+
+          <div class="w-full lg:w-5/12 bg-amber-50 border border-amber-200 rounded-2xl p-6 sm:p-7 flex flex-col gap-3">
+            <p class="text-base sm:text-lg font-bold text-amber-800 flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>لكن ظهرت مشكلة غير متوقعة:</span>
+            </p>
+            <p class="text-lg sm:text-xl font-bold text-kaustNavy leading-snug">
+              عدم توفر مواعيد مناسبة للاختبار في الدمام خلال الفترة المتاحة.
+            </p>
+            <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+              كما أن السفر إلى مدينة أخرى لأداء الاختبار غير ممكن بالنسبة لي في هذه الفترة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 13: البديل — Duolingo English Test -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-white border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="البديل: Duolingo English Test">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-6">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">البديل — <span dir="ltr" class="inline-block">Duolingo English Test</span></h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-5">
+          <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+            بعد البحث عن البدائل، وجدت اختبار <span dir="ltr" class="inline-block font-semibold">Duolingo English Test</span>. وهو اختبار لغة إنجليزية معتمد يمكن أداؤه من المنزل باستخدام جهاز كمبيوتر وكاميرا واتصال بالإنترنت، دون الحاجة إلى السفر إلى مركز اختبار.
+          </p>
+          <div class="flex flex-col md:flex-row gap-5 items-stretch">
+            <div class="md:w-4/12 bg-kaustNavy rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+              <p class="text-5xl font-bold text-kaustGold leading-none">115</p>
+              <p class="text-sm sm:text-base text-white mt-3 leading-relaxed">
+                الدرجة المستهدفة لبرنامج <span dir="ltr" class="inline-block font-semibold">SRSI</span> وفق متطلبات القبول التي اطلعت عليها
+              </p>
+            </div>
+            <div class="md:w-8/12 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+              <p class="text-base sm:text-lg text-slate-800 mb-3 leading-relaxed">
+                قررت أن أجرب الاختبار التجريبي أولًا لتقييم مستواي ومعرفة المهارات التي تحتاج إلى تطوير.
+              </p>
+              <h3 class="text-lg font-bold text-kaustNavy mb-2">خطتي:</h3>
+              <ol class="list-decimal pr-5 space-y-1.5 text-base text-slate-800">
+                <li>إجراء الاختبار التجريبي.</li>
+                <li>تقييم النتيجة وتحديد نقاط الضعف.</li>
+                <li>وضع خطة تدريب مركزة.</li>
+                <li>أداء الاختبار الرسمي إذا أصبحت مستعدة.</li>
+              </ol>
+            </div>
+          </div>
+          <p class="text-base sm:text-lg font-bold text-kaustNavy leading-relaxed">
+            أعرف أن الوصول إلى الدرجة المطلوبة ليس مضمونًا، لكنني أريد أن أحاول وأستثمر الوقت المتاح في الاستعداد.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 14: التكاليف المالية -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-slate-50 border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="التكاليف المالية">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">التكاليف المالية</h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-5">
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <table class="w-full border-collapse text-right">
+              <thead>
+                <tr class="bg-kaustNavy text-white">
+                  <th class="py-4 px-6 text-lg font-bold">البند</th>
+                  <th class="py-4 px-6 text-lg font-bold">التكلفة التقديرية</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-base sm:text-lg">
+                <tr>
+                  <td class="py-4 px-6 text-slate-800">رسوم طلب التقديم إلى <span dir="ltr" class="inline-block font-semibold">SRSI</span></td>
+                  <td class="py-4 px-6 font-bold text-kaustNavy">200 ريال سعودي</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 text-slate-800">رسوم اختبار <span dir="ltr" class="inline-block font-semibold">Duolingo</span></td>
+                  <td class="py-4 px-6 font-bold text-kaustNavy">70 دولارًا، أي ما يعادل تقريبًا 262.50 ريال سعودي قبل أي رسوم إضافية محتملة</td>
+                </tr>
+                <tr class="bg-amber-50">
+                  <td class="py-4 px-6 text-lg sm:text-xl font-bold text-kaustNavy">الإجمالي التقديري</td>
+                  <td class="py-4 px-6 text-lg sm:text-xl font-bold text-amber-800">462.50 ريال سعودي</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col gap-2 text-base sm:text-lg text-slate-700">
+            <p>هذه الأرقام تقديرية وفق الأسعار التي اطلعت عليها، ويجب التأكد منها قبل الدفع.</p>
+            <p>ولا يشمل هذا المبلغ أي تكاليف إضافية غير معروفة أو غير مؤكدة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 15: الجدول الزمني لبرنامج SRSI -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-white border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="الجدول الزمني لبرنامج SRSI">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">الجدول الزمني لبرنامج <span dir="ltr" class="inline-block">SRSI</span></h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-7">
+              <p class="text-base sm:text-lg font-bold text-kaustGold mb-2 flex items-center gap-2">
+                <i class="fa-regular fa-calendar"></i>
+                <span>مدة البرنامج:</span>
+              </p>
+              <p class="text-2xl sm:text-3xl font-bold text-kaustNavy">
+                12 يوليو – 11 أغسطس 2027.
+              </p>
+              <span class="mt-3 inline-block text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">31 يومًا</span>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-7">
+              <p class="text-base sm:text-lg font-bold text-kaustGold mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>مكان الاستضافة:</span>
+              </p>
+              <p class="text-xl sm:text-2xl font-bold text-kaustNavy leading-snug">
+                جامعة الملك عبدالله للعلوم والتقنية <span dir="ltr" class="inline-block">KAUST</span>.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col gap-3">
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              هذا يعني أن المشاركة في البرنامج ستتطلب الإقامة خارج الأحساء خلال هذه الفترة.
+            </p>
+            <p class="text-lg sm:text-xl font-bold text-kaustNavy leading-relaxed">
+              ومن المهم التنسيق مسبقًا بشأن السكن والمواصلات والإقامة خلال البرنامج.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 16: التتابع الزمني وتنسيق المحطات الصيفية -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-slate-50 border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="التتابع الزمني وتنسيق المحطات">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-6">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">التتابع الزمني وتنسيق المحطات الصيفية</h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-5">
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <p class="text-lg sm:text-xl font-bold text-kaustNavy mb-4">
+              تسلسل المحطات خلال شهري يونيو ويوليو 2027:
+            </p>
+            <div class="flex flex-col gap-3.5">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                <span class="w-44 text-base font-bold text-indigo-800 shrink-0">التدريب المكثف الثالث</span>
+                <div class="flex-1 bg-indigo-600 text-white h-9 rounded-lg flex items-center px-4 text-sm sm:text-base font-semibold">
+                  12 يونيو – 3 يوليو 2027 تقريبًا (في KAUST)
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                <span class="w-44 text-base font-bold text-amber-700 shrink-0">أولمبياد EGOI 2027</span>
+                <div class="flex-1 bg-amber-600 text-white h-9 rounded-lg flex items-center px-4 text-sm sm:text-base font-semibold">
+                  5 يوليو – 11 يوليو 2027 (في بولندا)
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                <span class="w-44 text-base font-bold text-emerald-800 shrink-0">برنامج SRSI</span>
+                <div class="flex-1 bg-emerald-600 text-white h-9 rounded-lg flex items-center px-4 text-sm sm:text-base font-semibold">
+                  12 يوليو – 11 أغسطس 2027 (في KAUST)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col gap-3">
+            <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+              تأتي المحطات الثلاث بتتابع مباشر؛ حيث يُختتم التدريب المكثف الثالث في 3 يوليو تقريبًا، يليه السفر للمشاركة في <span dir="ltr" class="inline-block font-semibold">EGOI 2027</span> في بولندا من 5 إلى 11 يوليو، ثم يبدأ برنامج <span dir="ltr" class="inline-block font-semibold">SRSI</span> في <span dir="ltr" class="inline-block font-semibold">KAUST</span> من 12 يوليو إلى 11 أغسطس 2027.
+            </p>
+            <p class="text-base sm:text-lg font-bold text-kaustNavy leading-relaxed">
+              نظرًا لتقارب المواعيد بين نهاية التدريب الثالث والسفر إلى بولندا ثم الانتقال إلى <span dir="ltr" class="inline-block">KAUST</span>، فسيحتاج ترتيب السفر والتنقل إلى تنسيق مسبق ودقيق.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 17: الصورة الكاملة للغياب عن المنزل -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-white border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="الصورة الكاملة للغياب عن المنزل">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-6">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">الصورة الكاملة للغياب عن المنزل</h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-5">
+          <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+            أدرك أن هذا الجانب من أكثر الأمور التي تحتاج إلى تفكير عائلي. خلال الفترة من أواخر أبريل إلى أوائل أغسطس، ستكون هناك عدة التزامات متتابعة خارج الأحساء:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h3 class="text-base font-bold text-kaustNavy mb-1.5">التدريب المكثف الأول</h3>
+              <p class="text-sm sm:text-base text-slate-700">24 أبريل – 7 مايو.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h3 class="text-base font-bold text-kaustNavy mb-1.5">التدريب المكثف الثاني</h3>
+              <p class="text-sm sm:text-base text-slate-700">23 مايو – 4 يونيو.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h3 class="text-base font-bold text-kaustNavy mb-1.5">التدريب المكثف الثالث</h3>
+              <p class="text-sm sm:text-base text-slate-700">12 يونيو – 3 يوليو تقريبًا.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h3 class="text-base font-bold text-kaustGold mb-1.5" dir="ltr">EGOI 2027</h3>
+              <p class="text-sm sm:text-base text-slate-700">في بولندا (5 – 11 يوليو).</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h3 class="text-base font-bold text-kaustNavy mb-1.5" dir="ltr">SRSI</h3>
+              <p class="text-sm sm:text-base text-slate-700">في <span dir="ltr" class="inline-block">KAUST</span> (12 يوليو – 11 أغسطس).</p>
+            </div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col gap-2">
+            <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+              قد يبدو الجدول مزدحمًا، ومن الطبيعي أن يثير ذلك تساؤلات حول مدة الغياب، والراحة، والالتزامات العائلية.
+            </p>
+            <p class="text-base sm:text-lg font-bold text-kaustNavy leading-relaxed">
+              أريد أن أكون واضحة بشأن هذه النقطة، وألا أتعامل معها وكأنها أمر بسيط أو غير مؤثر.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 18: مخاوفي ومخاوفكم -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-slate-50 border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="مخاوفي ومخاوفكم">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-6">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">مخاوفي ومخاوفكم</h2>
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-5">
+          <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+            أعرف أن المشاركة في هذه البرامج تتطلب الكثير من الوقت والتنقل والغياب عن المنزل. وأعرف أيضًا أن العائلة لديها التزاماتها وظروفها، وأن تكرار غيابي قد لا يكون أمرًا سهلًا.
+          </p>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h3 class="text-lg sm:text-xl font-bold text-kaustNavy mb-3">ومن الأمور التي أفكر فيها:</h3>
+            <ul class="space-y-2.5 text-base sm:text-lg text-slate-800">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-question text-kaustGold mt-1.5"></i>
+                <span>هل سيكون هذا الجدول مرهقًا أكثر من اللازم؟</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-question text-kaustGold mt-1.5"></i>
+                <span>هل يمكن تنظيم فترات السفر والإقامة بطريقة مناسبة؟</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-question text-kaustGold mt-1.5"></i>
+                <span>هل يمكن تنسيق الانتقال بين <span dir="ltr" class="inline-block font-semibold">EGOI</span> و<span dir="ltr" class="inline-block font-semibold">SRSI</span> بسلاسة؟</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-question text-kaustGold mt-1.5"></i>
+                <span>هل تستحق تجربة البحث العلمي هذا الالتزام الإضافي؟</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-question text-kaustGold mt-1.5"></i>
+                <span>كيف أوازن بين طموحاتي ومسؤولياتي العائلية؟</span>
+              </li>
+            </ul>
+          </div>
+          <p class="text-lg sm:text-xl font-bold text-kaustNavy">
+            لا أريد تجاهل هذه المخاوف، بل أريد أن نناقشها معًا.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 19: ما الذي أتمناه منكم؟ -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-white border border-slate-200 flex-col p-6 sm:p-10 lg:p-12" data-title="ما الذي أتمناه منكم؟">
+      <div class="slide-inner-scale w-full h-full flex flex-col">
+        <div class="flex items-center gap-3.5 mb-7">
+          <div class="w-1.5 h-9 bg-kaustGold rounded-full"></div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-kaustNavy">ما الذي أتمناه منكم؟</h2>
+        </div>
+        <div class="flex-1 flex flex-col lg:flex-row gap-8 items-center">
+          <div class="flex-1 flex flex-col gap-4">
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              أريد أن أشارككم هذه الفرص لأن رأيكم وموافقتكم مهمان بالنسبة لي.
+            </p>
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              أتمنى أن نمنح فكرة <span dir="ltr" class="inline-block font-semibold">SRSI</span> فرصة للنقاش، وأن ندرس إمكانية المشاركة فيه دون التسرع في اتخاذ القرار.
+            </p>
+            <p class="text-lg sm:text-xl text-slate-800 leading-relaxed">
+              وإذا كانت هناك مخاوف أو تحفظات، فأنا مستعدة للاستماع إليها والتفكير في حلول بديلة أو تعديلات على الخطة.
+            </p>
+            <div class="bg-slate-50 border-r-4 border-kaustGold rounded-xl p-5 mt-1">
+              <p class="text-lg sm:text-xl font-bold text-kaustNavy leading-relaxed">
+                لا أريد أن يكون الهدف هو الموافقة على كل شيء، بل الوصول إلى قرار نكون جميعًا مرتاحين له.
+              </p>
+            </div>
+          </div>
+          <div class="w-full lg:w-5/12 h-60 lg:h-96 rounded-2xl overflow-hidden border border-slate-200 shadow-sm shrink-0">
+            <img src="https://www.sasaki.com/wp-content/uploads/2021/10/render-reading-rm_website-1800x1013.jpg"
+                 onerror="this.src='https://placehold.co/700x500/0A2540/C59B27?text=Academic+Discussion'"
+                 alt="بيئة أكاديمية للنقاش والتعلم"
+                 class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 20: الخاتمة -->
+    <section class="slide-card slide-hidden w-full max-w-6xl h-full max-h-[640px] rounded-2xl shadow-2xl overflow-y-auto bg-kaustNavy border border-white/10 flex-col justify-center items-center text-center p-8 sm:p-12 lg:p-16" data-title="الخاتمة">
+      <div class="slide-inner-scale w-full h-full flex flex-col justify-center items-center text-center">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-kaustGold mb-6 leading-snug">
+          شكرًا لأنكم دائمًا جزء من رحلتي.
+        </h2>
+        <div class="w-20 h-1.5 bg-kaustGold rounded-full mb-8"></div>
+        <p class="text-lg sm:text-xl lg:text-2xl text-slate-100 mb-5 leading-relaxed max-w-3xl">
+          أطمح إلى أن يكون عام 2027 عامًا أتعلم فيه أكثر، وأخوض تجارب جديدة، وأكتشف قدراتي واهتماماتي.
+        </p>
+        <p class="text-lg sm:text-xl lg:text-2xl text-slate-100 mb-8 leading-relaxed max-w-3xl">
+          أعرف أن الطريق يحتاج إلى تنظيم وتضحيات وتوازن، وأتمنى أن نتمكن من دراسة هذه الفرص معًا.
+        </p>
+        <p class="text-2xl sm:text-3xl font-bold text-white">
+          هذه خطتي وطموحاتي، والآن أريد أن أسمع رأيكم.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- شريط التحكم السفلي التفاعلي -->
+  <footer id="bottomNav" class="fixed bottom-0 inset-x-0 z-40 bg-kaustNavy/95 backdrop-blur-md border-t border-white/10 text-white px-4 sm:px-6 h-14 flex items-center justify-between">
+    <button id="btnPrev" onclick="prevSlide()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 disabled:pointer-events-none text-sm font-bold flex items-center gap-2 transition cursor-pointer">
+      <i class="fa-solid fa-arrow-right"></i>
+      <span>السابق</span>
+    </button>
+
+    <div id="dotsContainer" class="hidden md:flex items-center gap-1.5 max-w-xl overflow-x-auto py-1"></div>
+
+    <div id="slideTitleIndicator" class="md:hidden text-xs text-slate-300 font-semibold truncate px-2">
+      الغلاف
+    </div>
+
+    <button id="btnNext" onclick="nextSlide()" class="px-4 py-2 rounded-xl bg-kaustGold text-kaustNavy hover:brightness-105 disabled:opacity-40 disabled:pointer-events-none text-sm font-bold flex items-center gap-2 transition cursor-pointer">
+      <span>التالي</span>
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide-card'));
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+    let isOverview = false;
+
+    function initDots() {
+      const dotsContainer = document.getElementById('dotsContainer');
+      dotsContainer.innerHTML = '';
+      slides.forEach((slide, idx) => {
+        const title = slide.getAttribute('data-title') || `شريحة ${idx + 1}`;
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.title = `${idx + 1}. ${title}`;
+        dot.onclick = () => goToSlide(idx);
+        dot.className = 'h-2.5 rounded-full transition-all duration-200 cursor-pointer ' +
+          (idx === currentIndex ? 'w-7 bg-kaustGold' : 'w-2.5 bg-white/30 hover:bg-white/60');
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function updateSlideDisplay() {
+      slides.forEach((slide, idx) => {
+        if (idx === currentIndex) {
+          slide.classList.remove('slide-hidden');
+          slide.classList.add('slide-active');
+        } else {
+          slide.classList.remove('slide-active');
+          slide.classList.add('slide-hidden');
+        }
+      });
+
+      document.getElementById('slideCounterBadge').textContent = `${currentIndex + 1} / ${totalSlides}`;
+      const progressPercent = ((currentIndex + 1) / totalSlides) * 100;
+      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+      const currentTitle = slides[currentIndex].getAttribute('data-title') || '';
+      document.getElementById('slideTitleIndicator').textContent = currentTitle;
+
+      document.getElementById('btnPrev').disabled = currentIndex === 0;
+      document.getElementById('btnNext').disabled = currentIndex === totalSlides - 1;
+
+      initDots();
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentIndex = index;
+      if (isOverview) {
+        toggleOverviewMode(false);
+      }
+      updateSlideDisplay();
+    }
+
+    function nextSlide() {
+      if (currentIndex < totalSlides - 1) {
+        goToSlide(currentIndex + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        goToSlide(currentIndex - 1);
+      }
+    }
+
+    function toggleOverviewMode(forceState = null) {
+      isOverview = forceState !== null ? forceState : !isOverview;
+      const btn = document.getElementById('btnToggleOverview');
+      const bottomNav = document.getElementById('bottomNav');
+
+      if (isOverview) {
+        document.body.classList.add('overview-mode');
+        bottomNav.classList.add('hidden');
+        btn.innerHTML = '<i class="fa-solid fa-display text-kaustGold"></i><span class="hidden sm:inline">وضع العرض</span>';
+        slides.forEach((slide, idx) => {
+          slide.onclick = () => goToSlide(idx);
+          if (idx === currentIndex) {
+            slide.classList.add('ring-4', 'ring-kaustGold');
+          } else {
+            slide.classList.remove('ring-4', 'ring-kaustGold');
+          }
+        });
+      } else {
+        document.body.classList.remove('overview-mode');
+        bottomNav.classList.remove('hidden');
+        btn.innerHTML = '<i class="fa-solid fa-grip text-kaustGold"></i><span class="hidden sm:inline">فهرس الشرائح</span>';
+        slides.forEach(slide => {
+          slide.onclick = null;
+          slide.classList.remove('ring-4', 'ring-kaustGold');
+        });
+        updateSlideDisplay();
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (isOverview && e.key === 'Escape') {
+        toggleOverviewMode(false);
+        return;
+      }
+      if (isOverview) return;
+
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (isOverview) return;
+      const touchEndX = e.changedTouches[0].screenX;
+      const diffX = touchEndX - touchStartX;
+      if (Math.abs(diffX) > 50) {
+        if (diffX > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSlideDisplay();
+    });
+  </script>
+</body>
+</html>

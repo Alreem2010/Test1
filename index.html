@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صيف 2027 | بين طموح الأولمبياد وفرصة البحث العلمي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          colors: {
+            kaustNavy: '#0A2540',
+            kaustNavyLight: '#133863',
+            kaustGold: '#C59B27',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #061729;
+      color: #F8FAFC;
+    }
+
+    .frame-stage {
+      height: calc(100vh - 132px);
+      min-height: 540px;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .slide-active {
+      display: flex !important;
+      animation: slideFadeIn 0.3s ease forwards;
+    }
+
+    .slide-hidden {
+      display: none !important;
+    }
+
+    .day-cell {
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.15s ease;
+    }
+
+    .day-cell.has-event:hover {
+      transform: scale(1.12);
+      z-index: 25;
+      box-shadow: 0 4px 12px rgba(10, 37, 64, 0.25);
+    }
+
+    .day-dimmed {
+      opacity: 0.24;
+      transform: scale(0.96);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-kaustGold selection:text-kaustNavy">
+
+  <!-- الشريط العلوي -->
+  <header class="border-b border-white/10 bg-kaustNavy/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-kaustGold shrink-0"></span>
+        <span class="font-bold text-sm sm:text-base text-white truncate">صيف 2027 | بين طموح الأولمبياد وفرصة البحث العلمي</span>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="btnBackToPortal"
+                type="button"
+                onclick="closeViewer()"
+                class="hidden px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold text-white transition cursor-pointer items-center gap-1.5">
+          <i class="fa-solid fa-house text-kaustGold"></i>
+          <span>البوابة</span>
+        </button>
+        <span class="px-3 py-1 rounded-full bg-kaustGold/15 text-kaustGold border border-kaustGold/30 text-xs sm:text-sm font-medium">
+          للعرض والمطالعة فقط
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main id="portalHome" class="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
+    <div class="max-w-4xl w-full space-y-8">
+
+      <!-- بطاقة الترويسة -->
+      <div class="bg-kaustNavy border border-white/10 rounded-3xl p-7 sm:p-10 shadow-2xl text-center">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-kaustGold/15 text-kaustGold border border-kaustGold/35 text-xs sm:text-sm font-bold mb-5">
+          <i class="fa-regular fa-compass"></i>
+          <span>خطة أكاديمية لعام 2027</span>
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-bold text-white leading-tight mb-4">
+          بين طموح الأولمبياد وفرصة البحث العلمي
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          خطة أكاديمية لموسم استثنائي، وفرصة جديدة لاستكشاف عالم البحث العلمي. اختاري القسم الذي ترغبين في استعراضه:
+        </p>
+      </div>
+
+      <!-- بطاقتا الانتقال إلى العرض التقديمي والتقويم التفاعلي -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- بطاقة العرض التقديمي -->
+        <div class="group bg-white text-kaustNavy rounded-2xl p-7 shadow-xl border-2 border-transparent hover:border-kaustGold transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-kaustNavy text-kaustGold flex items-center justify-center text-xl mb-5 group-hover:scale-105 transition-transform">
+              <i class="fa-solid fa-display"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold mb-2">العرض التقديمي الكامل</h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              استعراض جميع الشرائح العشرين للأهداف، المتطلبات، التكاليف التقديرية، التتابع الزمني، والنقاش العائلي بشكل تفاعلي.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button type="button"
+                    onclick="openInViewer('presentation', 'العرض التقديمي الكامل')"
+                    class="px-4 py-2 rounded-xl bg-kaustNavy text-white hover:bg-kaustNavyLight text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-play text-kaustGold"></i>
+              <span>استعراض هنا</span>
+            </button>
+            <button type="button"
+                    onclick="openInViewer('presentation', 'العرض التقديمي الكامل')"
+                    class="text-xs sm:text-sm font-bold text-kaustNavy hover:text-amber-700 flex items-center gap-1.5 transition cursor-pointer">
+              <span>فتح العرض</span>
+              <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة التقويم التفاعلي -->
+        <div class="group bg-white text-kaustNavy rounded-2xl p-7 shadow-xl border-2 border-transparent hover:border-kaustGold transition-all duration-200 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-kaustGold/20 text-amber-800 flex items-center justify-center text-xl mb-5 group-hover:scale-105 transition-transform">
+              <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold mb-2">التقويم التفاعلي لعام 2027</h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              استكشاف جميع أيام السنة وتلوين الفترات والمواعيد المحددة مع إمكانية التصفية، عرض تفاصيل كل يوم، والطباعة.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button type="button"
+                    onclick="openInViewer('calendar', 'التقويم التفاعلي لعام 2027')"
+                    class="px-4 py-2 rounded-xl bg-kaustNavy text-white hover:bg-kaustNavyLight text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-calendar-check text-kaustGold"></i>
+              <span>استعراض هنا</span>
+            </button>
+            <button type="button"
+                    onclick="openInViewer('calendar', 'التقويم التفاعلي لعام 2027')"
+                    class="text-xs sm:text-sm font-bold text-kaustNavy hover:text-amber-700 flex items-center gap-1.5 transition cursor-pointer">
+              <span>فتح التقويم</span>
+              <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- إطار الاستعراض المدمج للعرض والتقويم -->
+  <section id="viewerSection" class="hidden flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-3">
+    <div class="bg-kaustNavy border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col frame-stage">
+      <div class="px-4 py-2.5 bg-kaustNavyLight/80 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
+          <i class="fa-solid fa-eye text-kaustGold"></i>
+          <span id="viewerTitle">الاستعراض</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button"
+                  onclick="closeViewer()"
+                  class="px-3 py-1 rounded-lg bg-kaustGold text-kaustNavy hover:brightness-105 text-xs font-bold transition cursor-pointer">
+            رجوع
+          </button>
+        </div>
+      </div>
+
+      <!-- حاوية العرض التقديمي المدمجة -->
+      <div id="presentationView" class="hidden flex-1 flex-col justify-between bg-[#061729] overflow-hidden">
+        <div class="w-full h-1 bg-white/10 shrink-0">
+          <div id="deckProgressBar" class="h-full bg-kaustGold transition-all duration-300" style="width: 5%;"></div>
+        </div>
+
+        <div id="deckStage" class="flex-1 p-3 sm:p-6 flex items-center justify-center overflow-y-auto">
+          <div id="slideViewport" class="w-full max-w-5xl min-h-[380px] sm:min-h-[440px] rounded-2xl shadow-2xl overflow-hidden transition-all"></div>
+        </div>
+
+        <div class="px-4 py-2.5 bg-kaustNavy border-t border-white/10 flex items-center justify-between gap-3 shrink-0 text-white">
+          <button id="btnDeckPrev"
+                  type="button"
+                  onclick="prevDeckSlide()"
+                  class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span>السابق</span>
+          </button>
+
+          <div class="flex items-center gap-2 text-xs sm:text-sm">
+            <span id="deckCounter" class="px-3 py-1 rounded-full bg-white/10 text-kaustGold font-bold border border-kaustGold/30">1 / 20</span>
+            <span id="deckSlideLabel" class="hidden sm:inline text-slate-300 font-medium"></span>
+          </div>
+
+          <button id="btnDeckNext"
+                  type="button"
+                  onclick="nextDeckSlide()"
+                  class="px-3.5 py-1.5 rounded-xl bg-kaustGold text-kaustNavy hover:brightness-105 disabled:opacity-40 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+            <span>التالي</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- حاوية التقويم التفاعلي المدمجة -->
+      <div id="calendarView" class="hidden flex-1 bg-slate-50 text-slate-900 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-kaustNavy">تقويم خطة عام 2027 — الأولمبياد والبحث العلمي</h3>
+            <p class="text-xs sm:text-sm text-slate-600">اضغطي على أي فعالية في المفتاح لتمييز أيامها أو مرري المؤشر فوق الأيام الملونة.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button id="btnCalFull" type="button" onclick="setEmbeddedCalMode('full')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-kaustGold text-kaustNavy cursor-pointer">
+              كامل السنة (12 شهر)
+            </button>
+            <button id="btnCalPeak" type="button" onclick="setEmbeddedCalMode('peak')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-kaustNavy text-white hover:bg-kaustNavyLight cursor-pointer">
+              أبريل – أغسطس 2027
+            </button>
+            <button id="btnCalClear" type="button" onclick="clearEmbeddedCalFilter()" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-kaustNavy hover:bg-slate-300 cursor-pointer">
+              عرض الكل
+            </button>
+          </div>
+        </div>
+
+        <div id="embeddedLegend" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+
+        <div id="embeddedCalDetail" class="rounded-xl bg-white border border-slate-200 p-3.5 text-xs sm:text-sm text-slate-700 flex items-center gap-2.5">
+          <span id="embeddedCalDot" class="w-3.5 h-3.5 rounded-full shrink-0 bg-kaustNavy"></span>
+          <span id="embeddedCalText">اختاري فعالية من المفتاح أو اضغطي على يوم ملون لعرض التفاصيل.</span>
+        </div>
+
+        <div id="embeddedCalGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تذييل -->
+  <footer class="border-t border-white/10 py-3.5 text-center text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto px-4">
+      ملفات خطة عام 2027 — نسخة ذاتية التشغيل جاهزة للعرض والمطالعة فقط.
+    </div>
+  </footer>
+
+  <script>
+    const SLIDES_DATA = [
+      {
+        title: 'الغلاف',
+        dark: true,
+        badge: 'صيف 2027',
+        heading: 'بين طموح الأولمبياد وفرصة البحث العلمي',
+        subtitle: 'خطة أكاديمية لموسم استثنائي، وفرصة جديدة لاستكشاف عالم البحث العلمي.',
+        image: 'https://www.hok.com/wp-content/uploads/2019/05/KAUST-08-024-1900-1600x1069.jpg'
+      },
+      {
+        title: 'لماذا هذا العرض؟',
+        heading: 'لماذا هذا العرض؟',
+        bullets: [
+          'أريد أن أشارككم خطتي لعام 2027، وأضع أمامكم الفرص التي أطمح إلى خوضها خلال هذا العام.',
+          'أعرف أن الخطة تتضمن فترات طويلة من السفر والغياب عن المنزل، وأنها قد تبدو مزدحمة بعض الشيء، ولذلك أريد أن أوضح لكم الصورة كاملة، من أهدافي الأكاديمية إلى الالتزامات الزمنية والتكاليف والمتطلبات.',
+          'ليس الهدف أن أطلب موافقتكم على كل شيء دون نقاش، بل أن ندرس هذه الفرص معًا ونصل إلى قرار يناسبني ويناسب العائلة.'
+        ]
+      },
+      {
+        title: 'الفريق السعودي للمعلوماتية',
+        heading: 'نقطة الانطلاق — الفريق السعودي للمعلوماتية',
+        bullets: [
+          'أنا طالبة ضمن الفريق السعودي للمعلوماتية، وأستعد حاليًا لموسم جديد من الأولمبيادات المحلية والإقليمية والدولية.',
+          'يمثل هذا المسار جزءًا مهمًا من رحلتي الأكاديمية، وقد استثمرت فيه الكثير من الوقت والجهد خلال السنوات الماضية.',
+          'خلال صيف 2027، تنتظرنا مجموعة من الملتقيات والتدريبات المكثفة استعدادًا للمنافسات القادمة.',
+          'ومن أبرز أهدافي تمثيل المملكة في أولمبياد أوروبا للبنات في المعلوماتية EGOI 2027.'
+        ]
+      },
+      {
+        title: 'جدول الاستعداد الأولمبيادي',
+        heading: 'جدول الاستعداد الأولمبيادي',
+        bullets: [
+          'ملتقى النخبة 3: من 9 يناير إلى 22 يناير 2027.',
+          'التدريب المكثف، الفترة الأولى: من 24 أبريل إلى 7 مايو 2027.',
+          'التدريب المكثف، الفترة الثانية: من 23 مايو إلى 4 يونيو 2027.',
+          'التدريب المكثف، الفترة الثالثة: من 12 يونيو إلى 3 يوليو 2027 تقريبًا.',
+          'ملاحظة: تاريخ انتهاء الفترة الثالثة تقريبي ويحتاج إلى تأكيد.',
+          'جميع هذه الملتقيات والتدريبات باستضافة جامعة الملك عبدالله للعلوم والتقنية KAUST.'
+        ]
+      },
+      {
+        title: 'محطات أخرى خلال العام',
+        heading: 'محطات أخرى خلال العام',
+        bullets: [
+          'مسابقة كاوست للرياضيات — المرحلة الأولى: 23 يناير 2027 في الأحساء.',
+          'مسابقة كاوست للرياضيات — المرحلة النهائية: من 2 إلى 4 أبريل 2027 في KAUST، في حال التأهل.',
+          'European Girls\' Olympiad in Informatics 2027 (EGOI): الدولة المستضيفة بولندا، التاريخ 5–11 يوليو 2027، الهدف تمثيل المملكة العربية السعودية في المسابقة.'
+        ]
+      },
+      {
+        title: 'فرصة جديدة: برنامج SRSI',
+        heading: 'فرصة جديدة خارج إطار الأولمبيادات — Saudi Research Science Institute — SRSI',
+        bullets: [
+          'خلال بحثي عن فرص أكاديمية جديدة لعام 2027، لفت انتباهي برنامج SRSI المقدم من جامعة KAUST.',
+          'وجدت فيه فرصة مختلفة عن تجاربي السابقة في المسابقات والأولمبيادات؛ فهو لا يقتصر على التدريب أو حل المسائل، بل يتيح للطلاب خوض تجربة بحث علمي فعلية.',
+          'أرغب في التقديم عليه وتجربة هذا المسار الجديد، والتعرف على طبيعة العمل البحثي في بيئة جامعية متقدمة.'
+        ]
+      },
+      {
+        title: 'ما هو برنامج SRSI؟',
+        heading: 'ما هو برنامج SRSI؟',
+        bullets: [
+          'Saudi Research Science Institute هو برنامج بحث علمي صيفي تنظمه جامعة الملك عبدالله للعلوم والتقنية KAUST.',
+          'يمتد البرنامج لمدة تقارب خمسة إلى ستة أسابيع، ويتيح للطلاب فرصة العمل على مشاريع بحثية أصلية تحت إشراف باحثين ومتخصصين.',
+          'يتضمن: المشاركة في مشاريع بحثية، التعرف على منهجية البحث العلمي، العمل مع باحثين ومشرفين أكاديميين، تطوير المهارات العلمية والتقنية، وإعداد وعرض نتائج البحث العلمي.'
+        ]
+      },
+      {
+        title: 'ماذا يمكن أن أستفيد منه؟',
+        heading: 'ماذا يمكن أن أستفيد منه؟',
+        bullets: [
+          'أولًا أكاديميًا: اكتساب خبرة عملية في البحث العلمي، صياغة الأسئلة البحثية ودراسة المشكلات المفتوحة، تطوير التحليل والتفكير النقدي، والتعرف على مجالات وتخصصات جامعية مختلفة.',
+          'ثانيًا على المستوى الشخصي: زيادة الاستقلالية وتحمل المسؤولية، تحسين مهارات التواصل والعرض، وتطوير إدارة الوقت والعمل ضمن فريق.',
+          'ثالثًا اجتماعيًا: التعرف على طلاب متفوقين من مختلف مناطق المملكة، بناء علاقات مع باحثين وأكاديميين، وتجربة الحياة الجامعية والتفاعل مع بيئة علمية جديدة.'
+        ]
+      },
+      {
+        title: 'لماذا يتناسب مع مساري؟',
+        heading: 'لماذا يتناسب مع مساري؟',
+        bullets: [
+          'خلال رحلتي في المعلوماتية، اعتدت التعامل مع المسائل الخوارزمية والبحث عن حلول فعالة لمشكلات محددة، وأتعلم في الأولمبيادات كيف أصل إلى الحل الأمثل لمسألة مطروحة.',
+          'لكن البحث العلمي يفتح أمامي نوعًا آخر من التحديات؛ حيث أتعلم كيف أطرح سؤالًا، وأبحث عن إجابة، وأتعامل مع نتائج قد لا تكون معروفة مسبقًا.',
+          'أرى أن الجمع بين التجربتين قد يمنحني تصورًا أوسع عن اهتماماتي الأكاديمية والمجالات التي أرغب في التخصص فيها مستقبلًا.'
+        ]
+      },
+      {
+        title: 'متطلبات التقديم',
+        heading: 'متطلبات التقديم',
+        bullets: [
+          'استيفاء شروط الأهلية الأكاديمية، وإثبات مستوى اللغة الإنجليزية عبر أحد الاختبارات المعتمدة.',
+          'كتابة المقالات المطلوبة في طلب التقديم، وتجهيز السجل الأكاديمي والوثائق الشخصية.',
+          'الحصول على التوصيات المطلوبة بحسب تعليمات دورة التقديم، واجتياز مراحل التقييم والمقابلة إن طُلبت.',
+          'يجب التأكد من قائمة المتطلبات النهائية من الموقع الرسمي للبرنامج.'
+        ]
+      },
+      {
+        title: 'ماذا أملك حاليًا؟',
+        heading: 'ماذا أملك حاليًا؟',
+        bullets: [
+          'أملك بالفعل: المشاركة ضمن الفريق السعودي للمعلوماتية، الميدالية البرونزية في EGOI 2026، الميدالية البرونزية في JBOI 2026، ودرجة 100 في اختبار القدرات.',
+          'ما زال يحتاج إلى تجهيز: كتابة المقالات المطلوبة للتقديم، استكمال متطلبات اللغة الإنجليزية، تجهيز الوثائق والتوصيات المطلوبة، والاستعداد للمقابلة في حال التأهل إليها.'
+        ]
+      },
+      {
+        title: 'اختبار اللغة: الخطة الأصلية',
+        heading: 'اختبار اللغة الإنجليزية — الخطة الأصلية',
+        bullets: [
+          'في البداية قررت الاستعداد لاختبار STEP واشتركت في دورة تدريبية متخصصة للتدرب على النماذج وفهم طبيعة الأسئلة وتطوير المهارات والحصول على أفضل نتيجة.',
+          'ظهرت مشكلة غير متوقعة: عدم توفر مواعيد مناسبة للاختبار في الدمام خلال الفترة المتاحة، كما أن السفر إلى مدينة أخرى لأداء الاختبار غير ممكن في هذه الفترة.'
+        ]
+      },
+      {
+        title: 'البديل: Duolingo English Test',
+        heading: 'البديل — Duolingo English Test',
+        bullets: [
+          'اختبار لغة إنجليزية معتمد يمكن أداؤه من المنزل باستخدام جهاز كمبيوتر وكاميرا واتصال بالإنترنت دون الحاجة للسفر إلى مركز اختبار، والدرجة المستهدفة لبرنامج SRSI هي 115.',
+          'خطتي: 1. إجراء الاختبار التجريبي، 2. تقييم النتيجة وتحديد نقاط الضعف، 3. وضع خطة تدريب مركزة، 4. أداء الاختبار الرسمي إذا أصبحت مستعدة.',
+          'أعرف أن الوصول إلى الدرجة المطلوبة ليس مضمونًا، لكنني أريد أن أحاول وأستثمر الوقت المتاح في الاستعداد.'
+        ]
+      },
+      {
+        title: 'التكاليف المالية',
+        heading: 'التكاليف المالية',
+        bullets: [
+          'رسوم طلب التقديم إلى SRSI: 200 ريال سعودي.',
+          'رسوم اختبار Duolingo: 70 دولارًا، أي ما يعادل تقريبًا 262.50 ريال سعودي قبل أي رسوم إضافية محتملة.',
+          'الإجمالي التقديري: 462.50 ريال سعودي (أرقام تقديرية يجب التأكد منها قبل الدفع، ولا تشمل أي تكاليف إضافية غير معروفة أو غير مؤكدة).'
+        ]
+      },
+      {
+        title: 'الجدول الزمني لبرنامج SRSI',
+        heading: 'الجدول الزمني لبرنامج SRSI',
+        bullets: [
+          'مدة البرنامج: 12 يوليو – 11 أغسطس 2027.',
+          'مكان الاستضافة: جامعة الملك عبدالله للعلوم والتقنية KAUST.',
+          'تتطلب المشاركة الإقامة خارج الأحساء خلال هذه الفترة، ومن المهم التنسيق مسبقًا بشأن السكن والمواصلات والإقامة.'
+        ]
+      },
+      {
+        title: 'التتابع الزمني وتنسيق المحطات',
+        heading: 'التتابع الزمني وتنسيق المحطات الصيفية',
+        bullets: [
+          'التدريب المكثف الثالث (12 يونيو – 3 يوليو 2027 تقريبًا في KAUST)، يليه EGOI 2027 في بولندا (5 – 11 يوليو 2027)، ثم برنامج SRSI في KAUST (12 يوليو – 11 أغسطس 2027).',
+          'نظرًا لتقارب المواعيد بين نهاية التدريب الثالث والسفر إلى بولندا ثم الانتقال إلى KAUST، فسيحتاج ترتيب السفر والتنقل إلى تنسيق مسبق ودقيق.'
+        ]
+      },
+      {
+        title: 'الصورة الكاملة للغياب عن المنزل',
+        heading: 'الصورة الكاملة للغياب عن المنزل',
+        bullets: [
+          'من أواخر أبريل إلى أوائل أغسطس توجد التزامات متتابعة خارج الأحساء: التدريب المكثف الأول (24 أبريل – 7 مايو)، الثاني (23 مايو – 4 يونيو)، الثالث (12 يونيو – 3 يوليو تقريبًا)، EGOI في بولندا (5 – 11 يوليو)، وSRSI في KAUST (12 يوليو – 11 أغسطس).',
+          'قد يبدو الجدول مزدحمًا، ومن الطبيعي أن يثير تساؤلات حول مدة الغياب والراحة والالتزامات العائلية؛ وأريد أن أكون واضحة ولا أتعامل معه كأمر بسيط أو غير مؤثر.'
+        ]
+      },
+      {
+        title: 'مخاوفي ومخاوفكم',
+        heading: 'مخاوفي ومخاوفكم',
+        bullets: [
+          'أعرف أن هذه البرامج تتطلب وقتًا وتنقلًا وغيابًا عن المنزل، وأن للعائلة التزاماتها وظروفها وتكرار غيابي قد لا يكون سهلًا.',
+          'أفكر في: هل سيكون الجدول مرهقًا أكثر من اللازم؟ وهل يمكن تنظيم السفر والإقامة وتنسيق الانتقال بين EGOI وSRSI بسلاسة؟ وهل تستحق تجربة البحث العلمي هذا الالتزام الإضافي؟ وكيف أوازن بين طموحي ومسؤولياتي العائلية؟',
+          'لا أريد تجاهل هذه المخاوف، بل أريد أن نناقشها معًا.'
+        ]
+      },
+      {
+        title: 'ما الذي أتمناه منكم؟',
+        heading: 'ما الذي أتمناه منكم؟',
+        bullets: [
+          'أريد أن أشارككم هذه الفرص لأن رأيكم وموافقتكم مهمان بالنسبة لي.',
+          'أتمنى أن نمنح فكرة SRSI فرصة للنقاش وندرس إمكانية المشاركة فيه دون التسرع في اتخاذ القرار.',
+          'إذا كانت هناك مخاوف أو تحفظات فأنا مستعدة للاستماع إليها والتفكير في حلول بديلة أو تعديلات على الخطة؛ فالهدف هو الوصول إلى قرار نكون جميعًا مرتاحين له.'
+        ]
+      },
+      {
+        title: 'الخاتمة',
+        dark: true,
+        heading: 'شكرًا لأنكم دائمًا جزء من رحلتي.',
+        bullets: [
+          'أطمح إلى أن يكون عام 2027 عامًا أتعلم فيه أكثر، وأخوض تجارب جديدة، وأكتشف قدراتي واهتماماتي.',
+          'أعرف أن الطريق يحتاج إلى تنظيم وتضحيات وتوازن، وأتمنى أن نتمكن من دراسة هذه الفرص معًا.',
+          'هذه خطتي وطموحاتي، والآن أريد أن أسمع رأيكم.'
+        ]
+      }
+    ];
+
+    const CAL_EVENTS = [
+      { id: 'elite3', title: 'ملتقى النخبة 3', dateLabel: '9 – 22 يناير 2027', location: 'KAUST', start: '2027-01-09', end: '2027-01-22', color: '#0284C7', months: [0] },
+      { id: 'math1', title: 'مسابقة كاوست للرياضيات — المرحلة الأولى', dateLabel: '23 يناير 2027', location: 'الأحساء', start: '2027-01-23', end: '2027-01-23', color: '#0D9488', months: [0] },
+      { id: 'math2', title: 'مسابقة كاوست للرياضيات — المرحلة النهائية', dateLabel: '2 – 4 أبريل 2027', location: 'KAUST', start: '2027-04-02', end: '2027-04-04', color: '#0D9488', months: [3] },
+      { id: 'camp1', title: 'التدريب المكثف — الفترة الأولى', dateLabel: '24 أبريل – 7 مايو 2027', location: 'KAUST', start: '2027-04-24', end: '2027-05-07', color: '#2563EB', months: [3, 4] },
+      { id: 'camp2', title: 'التدريب المكثف — الفترة الثانية', dateLabel: '23 مايو – 4 يونيو 2027', location: 'KAUST', start: '2027-05-23', end: '2027-06-04', color: '#1E3A8A', months: [4, 5] },
+      { id: 'camp3', title: 'التدريب المكثف — الفترة الثالثة (تقريبي)', dateLabel: '12 يونيو – 3 يوليو 2027', location: 'KAUST', start: '2027-06-12', end: '2027-07-03', color: '#4338CA', months: [5, 6] },
+      { id: 'egoi', title: 'أولمبياد أوروبا للبنات EGOI 2027', dateLabel: '5 – 11 يوليو 2027', location: 'بولندا', start: '2027-07-05', end: '2027-07-11', color: '#D97706', months: [6] },
+      { id: 'srsi', title: 'برنامج البحث العلمي الصيفي SRSI', dateLabel: '12 يوليو – 11 أغسطس 2027', location: 'KAUST', start: '2027-07-12', end: '2027-08-11', color: '#059669', months: [6, 7] }
+    ];
+
+    const MONTH_NAMES = [
+      'يناير 2027', 'فبراير 2027', 'مارس 2027', 'أبريل 2027',
+      'مايو 2027', 'يونيو 2027', 'يوليو 2027', 'أغسطس 2027',
+      'سبتمبر 2027', 'أكتوبر 2027', 'نوفمبر 2027', 'ديسمبر 2027'
+    ];
+    const WEEKDAYS = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+
+    let currentSlideIndex = 0;
+    let embeddedCalMode = 'full';
+    let embeddedCalFilter = null;
+
+    function openInViewer(modeOrUrl, title) {
+      try {
+        const portalHome = document.getElementById('portalHome');
+        const viewerSection = document.getElementById('viewerSection');
+        const btnBackToPortal = document.getElementById('btnBackToPortal');
+        const viewerTitle = document.getElementById('viewerTitle');
+        const presentationView = document.getElementById('presentationView');
+        const calendarView = document.getElementById('calendarView');
+
+        const isCalendar = String(modeOrUrl).includes('calendar');
+        viewerTitle.textContent = title;
+
+        portalHome.classList.add('hidden');
+        viewerSection.classList.remove('hidden');
+        btnBackToPortal.classList.remove('hidden');
+        btnBackToPortal.classList.add('flex');
+
+        if (isCalendar) {
+          presentationView.classList.add('hidden');
+          presentationView.classList.remove('flex');
+          calendarView.classList.remove('hidden');
+          renderEmbeddedCalendar();
+        } else {
+          calendarView.classList.add('hidden');
+          presentationView.classList.remove('hidden');
+          presentationView.classList.add('flex');
+          currentSlideIndex = 0;
+          renderCurrentSlide();
+        }
+      } catch (err) {
+        console.error('Error opening viewer:', err);
+      }
+    }
+
+    function closeViewer() {
+      const portalHome = document.getElementById('portalHome');
+      const viewerSection = document.getElementById('viewerSection');
+      const btnBackToPortal = document.getElementById('btnBackToPortal');
+      const presentationView = document.getElementById('presentationView');
+      const calendarView = document.getElementById('calendarView');
+
+      presentationView.classList.add('hidden');
+      presentationView.classList.remove('flex');
+      calendarView.classList.add('hidden');
+      viewerSection.classList.add('hidden');
+      portalHome.classList.remove('hidden');
+      btnBackToPortal.classList.add('hidden');
+      btnBackToPortal.classList.remove('flex');
+    }
+
+    function renderCurrentSlide() {
+      const slide = SLIDES_DATA[currentSlideIndex];
+      const viewport = document.getElementById('slideViewport');
+      if (!slide || !viewport) return;
+
+      document.getElementById('deckCounter').textContent = `${currentSlideIndex + 1} / ${SLIDES_DATA.length}`;
+      document.getElementById('deckSlideLabel').textContent = slide.title;
+      document.getElementById('deckProgressBar').style.width = `${((currentSlideIndex + 1) / SLIDES_DATA.length) * 100}%`;
+      document.getElementById('btnDeckPrev').disabled = currentSlideIndex === 0;
+      document.getElementById('btnDeckNext').disabled = currentSlideIndex === SLIDES_DATA.length - 1;
+
+      if (slide.dark) {
+        viewport.className = 'w-full max-w-5xl min-h-[380px] sm:min-h-[440px] rounded-2xl shadow-2xl overflow-hidden bg-kaustNavy text-white border border-white/10 p-6 sm:p-10 flex flex-col justify-center slide-active';
+        viewport.innerHTML = `
+          <div class="space-y-5 max-w-3xl">
+            ${slide.badge ? `<span class="inline-block px-3.5 py-1 rounded-full bg-kaustGold/20 text-kaustGold border border-kaustGold/40 text-xs sm:text-sm font-bold">${slide.badge}</span>` : ''}
+            <h2 class="text-2xl sm:text-4xl font-bold leading-tight text-white">${slide.heading}</h2>
+            ${slide.subtitle ? `<p class="text-base sm:text-xl text-slate-200 leading-relaxed">${slide.subtitle}</p>` : ''}
+            ${slide.bullets ? `
+              <ul class="space-y-3 text-sm sm:text-lg text-slate-100 leading-relaxed">
+                ${slide.bullets.map(b => `<li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-kaustGold mt-2.5 shrink-0"></span><span>${b}</span></li>`).join('')}
+              </ul>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        viewport.className = 'w-full max-w-5xl min-h-[380px] sm:min-h-[440px] rounded-2xl shadow-2xl overflow-hidden bg-white text-slate-900 border border-slate-200 p-6 sm:p-10 flex flex-col justify-center slide-active';
+        viewport.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex items-center gap-3">
+              <span class="w-1.5 h-8 bg-kaustGold rounded-full"></span>
+              <h2 class="text-xl sm:text-3xl font-bold text-kaustNavy">${slide.heading}</h2>
+            </div>
+            <div class="space-y-3">
+              ${(slide.bullets || []).map(b => `
+                <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-sm sm:text-base text-slate-800 leading-relaxed flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-kaustGold mt-1 shrink-0"></i>
+                  <span>${b}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function nextDeckSlide() {
+      if (currentSlideIndex < SLIDES_DATA.length - 1) {
+        currentSlideIndex++;
+        renderCurrentSlide();
+      }
+    }
+
+    function prevDeckSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderCurrentSlide();
+      }
+    }
+
+    function renderEmbeddedCalendar() {
+      const legendEl = document.getElementById('embeddedLegend');
+      const gridEl = document.getElementById('embeddedCalGrid');
+      if (!legendEl || !gridEl) return;
+
+      legendEl.innerHTML = CAL_EVENTS.map(ev => {
+        const isSelected = embeddedCalFilter === ev.id;
+        return `
+          <button type="button"
+                  onclick="toggleEmbeddedCalFilter('${ev.id}')"
+                  class="text-right p-2.5 rounded-xl border ${isSelected ? 'border-kaustNavy ring-2 ring-kaustNavy bg-white' : 'border-slate-200 bg-white/80 hover:bg-white'} transition flex items-start gap-2.5 cursor-pointer">
+            <span class="w-4 h-4 rounded shrink-0 mt-0.5" style="background-color:${ev.color}"></span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 leading-snug">${ev.title}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">${ev.dateLabel} • ${ev.location}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const months = embeddedCalMode === 'peak' ? [3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+      gridEl.className = embeddedCalMode === 'peak'
+        ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'
+        : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+
+      gridEl.innerHTML = months.map(mIdx => {
+        const firstDay = new Date(2027, mIdx, 1).getDay();
+        const totalDays = new Date(2027, mIdx + 1, 0).getDate();
+
+        let cellsHtml = '';
+        for (let i = 0; i < firstDay; i++) {
+          cellsHtml += `<div class="h-8"></div>`;
+        }
+
+        for (let d = 1; d <= totalDays; d++) {
+          const key = `2027-${String(mIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const matched = CAL_EVENTS.filter(ev => key >= ev.start && key <= ev.end);
+          const hasEvent = matched.length > 0;
+          const isDimmed = embeddedCalFilter && !matched.some(ev => ev.id === embeddedCalFilter);
+          const bgStyle = hasEvent ? `background-color:${matched[0].color};color:#fff;` : '';
+
+          cellsHtml += `
+            <div onclick="selectEmbeddedDay('${key}')"
+                 title="${hasEvent ? matched.map(x => x.title).join(' | ') : `${d} ${MONTH_NAMES[mIdx]}`}"
+                 style="${bgStyle}"
+                 class="day-cell h-8 rounded-lg flex items-center justify-center text-xs font-semibold ${hasEvent ? 'has-event cursor-pointer shadow-xs' : 'bg-slate-50 text-slate-700'} ${isDimmed ? 'day-dimmed' : ''}">
+              ${d}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+            <div class="px-3 py-2 bg-kaustNavy text-white text-xs sm:text-sm font-bold flex items-center justify-between">
+              <span>${MONTH_NAMES[mIdx]}</span>
+            </div>
+            <div class="p-2.5">
+              <div class="grid grid-cols-7 gap-1 text-center mb-1">
+                ${WEEKDAYS.map(w => `<div class="text-[10px] font-bold text-slate-400">${w}</div>`).join('')}
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-center">
+                ${cellsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setEmbeddedCalMode(mode) {
+      embeddedCalMode = mode;
+      document.getElementById('btnCalFull').className = mode === 'full'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-kaustGold text-kaustNavy cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-kaustNavy text-white hover:bg-kaustNavyLight cursor-pointer';
+      document.getElementById('btnCalPeak').className = mode === 'peak'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-kaustGold text-kaustNavy cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-kaustNavy text-white hover:bg-kaustNavyLight cursor-pointer';
+      renderEmbeddedCalendar();
+    }
+
+    function toggleEmbeddedCalFilter(eventId) {
+      embeddedCalFilter = embeddedCalFilter === eventId ? null : eventId;
+      document.getElementById('btnCalClear').classList.toggle('hidden', !embeddedCalFilter);
+
+      if (embeddedCalFilter) {
+        const ev = CAL_EVENTS.find(item => item.id === embeddedCalFilter);
+        if (ev) {
+          document.getElementById('embeddedCalDot').style.backgroundColor = ev.color;
+          document.getElementById('embeddedCalText').textContent = `${ev.title} (${ev.dateLabel}) — الموقع: ${ev.location}`;
+        }
+      } else {
+        clearEmbeddedCalFilter();
+        return;
+      }
+      renderEmbeddedCalendar();
+    }
+
+    function clearEmbeddedCalFilter() {
+      embeddedCalFilter = null;
+      document.getElementById('btnCalClear').classList.add('hidden');
+      document.getElementById('embeddedCalDot').style.backgroundColor = '#0A2540';
+      document.getElementById('embeddedCalText').textContent = 'اختاري فعالية من المفتاح أو اضغطي على يوم ملون لعرض التفاصيل.';
+      renderEmbeddedCalendar();
+    }
+
+    function selectEmbeddedDay(dateKey) {
+      const matched = CAL_EVENTS.filter(ev => dateKey >= ev.start && dateKey <= ev.end);
+      if (!matched.length) return;
+      const ev = matched[0];
+      document.getElementById('embeddedCalDot').style.backgroundColor = ev.color;
+      document.getElementById('embeddedCalText').textContent = `${dateKey}: ${ev.title} (${ev.dateLabel}) — الموقع: ${ev.location}`;
+    }
+  </script>
+
+</body>
+</html>
